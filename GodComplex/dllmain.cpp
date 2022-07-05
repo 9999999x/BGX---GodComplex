@@ -1,6 +1,6 @@
 #include "../plugin_sdk/plugin_sdk.hpp"
 
-PLUGIN_NAME( "God Complex" );
+PLUGIN_NAME( "god complex" );
 SUPPORTED_CHAMPIONS(champion_id::Draven);
 
 #include "god_draven.h"
