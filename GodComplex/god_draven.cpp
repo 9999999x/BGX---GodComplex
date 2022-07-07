@@ -29,6 +29,7 @@ namespace god_draven
 	namespace hunt
 	{
 		TreeEntry* info = nullptr;
+		TreeEntry* drawing = nullptr;
 		TreeEntry* semi_e = nullptr;
 		TreeEntry* semi_r = nullptr;
 		TreeEntry* tick = nullptr;
@@ -52,17 +53,18 @@ namespace god_draven
 		w = plugin_sdk->register_spell(spellslot::w, 0);
 		e = plugin_sdk->register_spell(spellslot::e, 1100);
 		e->set_skillshot(0.25f, 260.0f, 1400.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
-		r = plugin_sdk->register_spell(spellslot::r, 15000);
+		r = plugin_sdk->register_spell(spellslot::r, 1750);
 		r->set_skillshot(0.50f, 320.0f, 2000.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
 
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
 		main_tab->set_assigned_texture(myhero->get_passive_icon_texture());
 
-		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e+r and use semi");
-		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "E Key", TreeHotkeyMode::Hold, 'E', false, false);
-		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "R Key", TreeHotkeyMode::Hold, 'R', false, false);
-		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 8, 3, 12);
-		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0);
+		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e and use semi");
+		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
+		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "E Key", TreeHotkeyMode::Hold, 'E', true, true);
+		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "R Key", TreeHotkeyMode::Hold, 'T', true, true);
+		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 8, 3, 12, true);
+		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0, true);
 
 		event_handler<events::on_update>::add_callback(on_update);
 		event_handler<events::on_draw>::add_callback(on_draw);
@@ -111,7 +113,9 @@ namespace god_draven
 
 	void on_draw()
 	{
-		draw_manager->add_circle(orbwalk_pos(), 100, AXE_DRAW_COLOR);
+		if (hunt::drawing->get_bool() == true) {
+			draw_manager->add_circle(orbwalk_pos(), 100, AXE_DRAW_COLOR);
+		}
 	}
 
 	int alternator = 0;
@@ -125,8 +129,9 @@ namespace god_draven
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
 			auto target = target_selector->get_target(e->range(), damage_type::physical);
+			auto pred = r->get_prediction(target);
 
-			if (target) {
+			if (target && pred.collision_objects.empty()) {
 				if (!myhero->is_winding_up()) {
 					e->cast(target, hit_chance::medium);
 				}
@@ -190,7 +195,12 @@ namespace god_draven
 
 		if (!machetes.empty() && myhero->get_distance(machete.object->get_position()) >= 100) {
 			if (machete.object->get_distance(hud->get_hud_input_logic()->get_game_cursor_position()) >= 600) {
-				return hud->get_hud_input_logic()->get_game_cursor_position();
+				if (machete.object->is_under_enemy_turret()) {
+					return hud->get_hud_input_logic()->get_game_cursor_position();
+				}
+				else {
+					return hud->get_hud_input_logic()->get_game_cursor_position();
+				}
 			}
 			else {
 				return machete.object->get_position();
