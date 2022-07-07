@@ -51,8 +51,10 @@ namespace god_draven
 		q = plugin_sdk->register_spell(spellslot::q, 0);
 		q->set_spell_lock(false);
 		w = plugin_sdk->register_spell(spellslot::w, 0);
+
 		e = plugin_sdk->register_spell(spellslot::e, 1100);
 		e->set_skillshot(0.25f, 260.0f, 1400.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
+
 		r = plugin_sdk->register_spell(spellslot::r, 1750);
 		r->set_skillshot(0.50f, 320.0f, 2000.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
 
@@ -129,10 +131,11 @@ namespace god_draven
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
 			auto target = target_selector->get_target(e->range(), damage_type::physical);
-			auto pred = r->get_prediction(target);
 
-			if (target && pred.collision_objects.empty()) {
-				if (!myhero->is_winding_up()) {
+			if (target) {
+				auto pred = r->get_prediction(target);
+
+				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
 					e->cast(target, hit_chance::medium);
 				}
 			}
