@@ -54,15 +54,15 @@ namespace god_draven
 		e = plugin_sdk->register_spell(spellslot::e, 1100);
 		e->set_skillshot(0.25f, 130.0f, 1400.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
 		r = plugin_sdk->register_spell(spellslot::r, 1750);
-		r->set_skillshot(0.50f, 320.0f, 2000.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
+		r->set_skillshot(0.50f, 160.0f, 2000.0f, { collisionable_objects::yasuo_wall }, skillshot_type::skillshot_line);
 
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
 		main_tab->set_assigned_texture(myhero->get_passive_icon_texture());
 
 		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e and use semi");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
-		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "E Key", TreeHotkeyMode::Hold, 'E', true, true);
-		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "R Key", TreeHotkeyMode::Hold, 'T', true, true);
+		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e Key", TreeHotkeyMode::Hold, 'E', true, true);
+		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "e Key", TreeHotkeyMode::Hold, 'T', true, true);
 		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 8, 3, 12, true);
 		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0, true);
 
