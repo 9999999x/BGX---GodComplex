@@ -59,11 +59,11 @@ namespace god_draven
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
 		main_tab->set_assigned_texture(myhero->get_passive_icon_texture());
 
-		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e and use semi");
+		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e and use semi key");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
-		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e Key", TreeHotkeyMode::Hold, 'E', true, true);
-		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "e Key", TreeHotkeyMode::Hold, 'T', true, true);
-		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 8, 3, 12, true);
+		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', true, true);
+		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'T', true, true);
+		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 6, 3, 12, true);
 		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0, true);
 
 		event_handler<events::on_update>::add_callback(on_update);
@@ -128,13 +128,24 @@ namespace god_draven
 
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
-			auto target = target_selector->get_target(e->range(), damage_type::physical);
+			auto target = orbwalker->get_target();
 
 			if (target) {
 				auto pred = r->get_prediction(target);
 
 				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
 					e->cast(target, hit_chance::medium);
+				}
+			}
+			else {
+				auto target = target_selector->get_target(e->range(), damage_type::physical);
+
+				if (target) {
+					auto pred = r->get_prediction(target);
+
+					if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+						e->cast(target, hit_chance::medium);
+					}
 				}
 			}
 		}
