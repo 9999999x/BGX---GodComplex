@@ -15,7 +15,8 @@ namespace god_draven
 	std::vector<Machete> machetes;
 	int q_stacks = 0;
 
-#define AXE_DRAW_COLOR (D3DCOLOR_ARGB ( 255, 255, 0, 20 ))
+#define ORB_DRAW_COLOR (D3DCOLOR_ARGB ( 100, 203, 0, 100 ))
+#define DMG_DRAW_COLOR (D3DCOLOR_ARGB ( 90, 0, 0, 0 ))
 
 	script_spell* q = nullptr;
 	script_spell* w = nullptr;
@@ -38,6 +39,8 @@ namespace god_draven
 
 	void on_update();
 	void on_draw();
+
+	void draw_damage();
 
 	void on_gapcloser(game_object_script sender, antigapcloser::antigapcloser_args* args);
 	void on_create_object(game_object_script sender);
@@ -114,7 +117,45 @@ namespace god_draven
 	void on_draw()
 	{
 		if (hunt::drawing->get_bool() == true) {
-			draw_manager->add_circle(orbwalk_pos(), 100, AXE_DRAW_COLOR);
+			draw_manager->add_circle(orbwalk_pos(), 100, ORB_DRAW_COLOR, 2.0f);
+			draw_damage();
+		}
+	}
+
+	void draw_damage() {
+		if (r->is_ready())
+		{
+			for (auto& target : entitylist->get_enemy_heroes())
+			{
+				if (target && target->is_valid() && !target->is_dead() && target->is_hpbar_recently_rendered())
+				{
+					auto damage = r->get_damage(target) * 2;
+					auto bar_pos = target->get_hpbar_pos();
+
+					if (bar_pos.is_valid() && !target->is_dead() && target->is_visible())
+					{
+						const auto health = target->get_health();
+
+						bar_pos = vector(bar_pos.x + (105 * (health / target->get_max_health())), bar_pos.y -= 10);
+
+						auto damage_size = (105 * (damage / target->get_max_health()));
+
+						if (damage >= health)
+						{
+							damage_size = (105 * (health / target->get_max_health()));
+						}
+
+						if (damage_size > 105)
+						{
+							damage_size = 105;
+						}
+
+						const auto size = vector(bar_pos.x + (damage_size * -1), bar_pos.y + 11);
+
+						draw_manager->add_filled_rect(bar_pos, size, DMG_DRAW_COLOR);
+					}
+				}
+			}
 		}
 	}
 
