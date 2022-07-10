@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\plugin_sdk\clipper.cpp" />
+    <ClCompile Include="..\plugin_sdk\plugin_sdk.cpp" />
+    <ClCompile Include="god_draven.cpp">
+      <Filter>champs\draven</Filter>
+    </ClCompile>
+    <ClCompile Include="god_trist.cpp">
+      <Filter>champs\tristana</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>champs</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\plugin_sdk\clipper.h" />
+    <ClInclude Include="..\plugin_sdk\cpplinq.h" />
+    <ClInclude Include="..\plugin_sdk\plugin_sdk.hpp" />
+    <ClInclude Include="god_draven.h">
+      <Filter>champs\draven</Filter>
+    </ClInclude>
+    <ClInclude Include="god_trist.h">
+      <Filter>champs\tristana</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="champs">
+      <UniqueIdentifier>{6b7dbb3b-a01b-474c-9cb4-bcae09280112}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="champs\draven">
+      <UniqueIdentifier>{361bedfd-038a-4e27-9f2b-f4ade693c0ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="champs\tristana">
+      <UniqueIdentifier>{8847da6f-d944-4cb1-b2ea-c25d315c320b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

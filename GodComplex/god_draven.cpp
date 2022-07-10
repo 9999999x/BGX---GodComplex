@@ -82,6 +82,8 @@ namespace god_draven
 		plugin_sdk->remove_spell(e);
 		plugin_sdk->remove_spell(r);
 
+		menu->delete_tab(myhero->get_model());
+
 		event_handler<events::on_update>::remove_handler(on_update);
 		event_handler<events::on_draw>::remove_handler(on_draw);
 		event_handler<events::on_create_object>::remove_handler(on_create_object);
@@ -172,7 +174,7 @@ namespace god_draven
 			auto target = orbwalker->get_target();
 
 			if (target) {
-				auto pred = r->get_prediction(target);
+				auto pred = e->get_prediction(target);
 
 				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
 					e->cast(target, hit_chance::medium);
@@ -182,7 +184,7 @@ namespace god_draven
 				auto target = target_selector->get_target(e->range(), damage_type::physical);
 
 				if (target) {
-					auto pred = r->get_prediction(target);
+					auto pred = e->get_prediction(target);
 
 					if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
 						e->cast(target, hit_chance::medium);
@@ -193,11 +195,24 @@ namespace god_draven
 
 		if (hunt::semi_r->get_bool() && r->is_ready())
 		{
-			auto target = target_selector->get_target(r->range(), damage_type::physical);
+			auto target = orbwalker->get_target();
 
 			if (target && !target->is_invulnerable() && !target->is_dead()) {
-				if (!myhero->is_winding_up()) {
+				auto pred = r->get_prediction(target);
+
+				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
 					r->cast(target, hit_chance::very_high);
+				}
+			}
+			else {
+				auto target = target_selector->get_target(r->range(), damage_type::physical);
+
+				if (target && !target->is_invulnerable() && !target->is_dead()) {
+					auto pred = r->get_prediction(target);
+
+					if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+						r->cast(target, hit_chance::very_high);
+					}
 				}
 			}
 		}
