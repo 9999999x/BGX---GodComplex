@@ -121,6 +121,13 @@ namespace god_trist
 					e->cast(target);
 				}
 			}
+			else {
+				auto target = entitylist->get_hovered_object();
+				
+				if (target && !target->is_dead()) {
+					e->cast(target);
+				}
+			}
 		}
 
 		if (hunt::semi_r->get_bool() && r->is_ready())
@@ -129,6 +136,13 @@ namespace god_trist
 
 			if (target && !target->is_invulnerable() && !target->is_dead()) {
 				if (!myhero->is_winding_up()) {
+					r->cast(target);
+				}
+			}
+			else {
+				auto target = entitylist->get_hovered_object();
+
+				if (target && !target->is_dead()) {
 					r->cast(target);
 				}
 			}
