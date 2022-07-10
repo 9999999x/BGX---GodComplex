@@ -32,6 +32,9 @@ PLUGIN_API void on_sdk_unload()
     case champion_id::Draven:
         god_draven::unload();
         break;
+    case champion_id::Tristana:
+        god_trist::unload();
+        break;
     default:
         break;
     }
