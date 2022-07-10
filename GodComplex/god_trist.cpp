@@ -108,6 +108,10 @@ namespace god_trist
 
 	void on_update()
 	{
+		if (myhero->is_dead()) {
+			return;
+		}
+
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
 			auto target = orbwalker->get_target();
