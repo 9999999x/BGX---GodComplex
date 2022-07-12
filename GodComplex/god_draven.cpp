@@ -65,7 +65,7 @@ namespace god_draven
 		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e+r and use semi");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
 		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', true, true);
-		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'T', true, true);
+		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'R', true, true);
 		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 6, 3, 12, true);
 		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0, true);
 
