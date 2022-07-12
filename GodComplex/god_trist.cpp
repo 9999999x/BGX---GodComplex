@@ -114,11 +114,13 @@ namespace god_trist
 
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
-			auto target = orbwalker->get_target();
+			if (orbwalker->combo_mode()) {
+				auto target = orbwalker->get_target();
 
-			if (target && !target->is_invulnerable() && !target->is_dead()) {
-				if (!myhero->is_winding_up()) {
-					e->cast(target);
+				if (target && !target->is_invulnerable() && !target->is_dead()) {
+					if (!myhero->is_winding_up()) {
+						e->cast(target);
+					}
 				}
 			}
 			else {
@@ -132,11 +134,13 @@ namespace god_trist
 
 		if (hunt::semi_r->get_bool() && r->is_ready())
 		{
-			auto target = orbwalker->get_target();
+			if (orbwalker->combo_mode()) {
+				auto target = orbwalker->get_target();
 
-			if (target && !target->is_invulnerable() && !target->is_dead()) {
-				if (!myhero->is_winding_up()) {
-					r->cast(target);
+				if (target && !target->is_invulnerable() && !target->is_dead()) {
+					if (!myhero->is_winding_up()) {
+						r->cast(target);
+					}
 				}
 			}
 			else {

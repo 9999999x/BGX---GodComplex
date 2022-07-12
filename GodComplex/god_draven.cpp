@@ -62,7 +62,7 @@ namespace god_draven
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
 		main_tab->set_assigned_texture(myhero->get_passive_icon_texture());
 
-		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e and use semi key");
+		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e+r and use semi");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
 		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', true, true);
 		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'T', true, true);
@@ -171,17 +171,8 @@ namespace god_draven
 
 		if (hunt::semi_e->get_bool() && e->is_ready())
 		{
-			auto target = orbwalker->get_target();
-
-			if (target) {
-				auto pred = e->get_prediction(target);
-
-				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
-					e->cast(target, hit_chance::medium);
-				}
-			}
-			else {
-				auto target = target_selector->get_target(e->range(), damage_type::physical);
+			if (orbwalker->combo_mode()) {
+				auto target = orbwalker->get_target();
 
 				if (target) {
 					auto pred = e->get_prediction(target);
@@ -190,22 +181,27 @@ namespace god_draven
 						e->cast(target, hit_chance::medium);
 					}
 				}
+				else {
+					auto target = target_selector->get_target(e->range(), damage_type::physical);
+
+					if (target) {
+						auto pred = e->get_prediction(target);
+
+						if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+							e->cast(target, hit_chance::medium);
+						}
+					}
+				}
+			}
+			else {
+				e->cast(hud->get_hud_input_logic()->get_game_cursor_position());
 			}
 		}
 
 		if (hunt::semi_r->get_bool() && r->is_ready())
 		{
-			auto target = orbwalker->get_target();
-
-			if (target && !target->is_invulnerable() && !target->is_dead()) {
-				auto pred = r->get_prediction(target);
-
-				if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
-					r->cast(target, hit_chance::very_high);
-				}
-			}
-			else {
-				auto target = target_selector->get_target(r->range(), damage_type::physical);
+			if (orbwalker->combo_mode()) {
+				auto target = orbwalker->get_target();
 
 				if (target && !target->is_invulnerable() && !target->is_dead()) {
 					auto pred = r->get_prediction(target);
@@ -214,6 +210,20 @@ namespace god_draven
 						r->cast(target, hit_chance::very_high);
 					}
 				}
+				else {
+					auto target = target_selector->get_target(r->range(), damage_type::physical);
+
+					if (target && !target->is_invulnerable() && !target->is_dead()) {
+						auto pred = r->get_prediction(target);
+
+						if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+							r->cast(target, hit_chance::very_high);
+						}
+					}
+				}
+			}
+			else {
+				r->cast(hud->get_hud_input_logic()->get_game_cursor_position());
 			}
 		}
 
