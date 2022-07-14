@@ -44,7 +44,7 @@ namespace god_nilah
 
 		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind q+e and use semi");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
-		hunt::combo_q = main_tab->add_checkbox(myhero->get_model() + ".comboQ", "q in combo", false, true);
+		hunt::combo_q = main_tab->add_checkbox(myhero->get_model() + ".comboQ", "q in combo", true, true);
 		hunt::semi_q = main_tab->add_hotkey(myhero->get_model() + ".castQ", "q key", TreeHotkeyMode::Hold, 'Q', false, true);
 		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', false, true);
 
@@ -132,7 +132,9 @@ namespace god_nilah
 				}
 			}
 			else {
-				q->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+				if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
+					q->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+				}
 			}
 		}
 
@@ -167,9 +169,9 @@ namespace god_nilah
 
 	void on_after_attack_orbwalker(game_object_script target)
 	{
-		if (hunt::combo_q->get_bool() == true) {
-			if (q->is_ready() && myhero->get_mana() > q->mana_cost()) {
-				q->cast(target, hit_chance::high);
+		if (hunt::combo_q->get_bool() == true && orbwalker->combo_mode()) {
+			if (q->is_ready()) {
+				q->cast(target, hit_chance::medium);
 			}
 		}
 	}
