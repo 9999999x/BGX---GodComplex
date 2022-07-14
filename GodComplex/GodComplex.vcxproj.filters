@@ -12,6 +12,9 @@
     <ClCompile Include="dllmain.cpp">
       <Filter>champs</Filter>
     </ClCompile>
+    <ClCompile Include="god_nilah.cpp">
+      <Filter>champs\nilah</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\plugin_sdk\clipper.h" />
@@ -23,6 +26,9 @@
     <ClInclude Include="god_trist.h">
       <Filter>champs\tristana</Filter>
     </ClInclude>
+    <ClInclude Include="god_nilah.h">
+      <Filter>champs\nilah</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="champs">
@@ -33,6 +39,9 @@
     </Filter>
     <Filter Include="champs\tristana">
       <UniqueIdentifier>{8847da6f-d944-4cb1-b2ea-c25d315c320b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="champs\nilah">
+      <UniqueIdentifier>{8692e9cb-d332-47f3-92e0-775b5f24a03d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
