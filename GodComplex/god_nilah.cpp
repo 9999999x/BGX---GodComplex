@@ -36,7 +36,7 @@ namespace god_nilah
 	void load()
 	{
 		q = plugin_sdk->register_spell(spellslot::q, 600);
-		q->set_skillshot(0.25f, 75.0f, 0.0f, {  }, skillshot_type::skillshot_line);
+		q->set_skillshot(0.25f, 75.0f, 99999.0f, {  }, skillshot_type::skillshot_line);
 		e = plugin_sdk->register_spell(spellslot::e, 550);
 
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
@@ -117,9 +117,7 @@ namespace god_nilah
 				auto target = orbwalker->get_target();
 
 				if (target) {
-					auto pred = q->get_prediction(target);
-
-					if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+					if (!myhero->is_winding_up()) {
 						q->cast(target, hit_chance::medium);
 					}
 				}
@@ -127,9 +125,7 @@ namespace god_nilah
 					auto target = target_selector->get_target(q->range(), damage_type::physical);
 
 					if (target) {
-						auto pred = q->get_prediction(target);
-
-						if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+						if (!myhero->is_winding_up()) {
 							q->cast(target, hit_chance::medium);
 						}
 					}
@@ -142,14 +138,21 @@ namespace god_nilah
 
 		if (hunt::semi_e->get_bool() == true) {
 			if (orbwalker->combo_mode()) {
-				game_object_script target = entitylist->get_enemy_heroes()[0];
-				for (auto& enemy : entitylist->get_enemy_heroes()) {
-					if (!enemy->is_dead() && enemy->get_distance(hud->get_hud_input_logic()->get_game_cursor_position()) < target->get_distance(hud->get_hud_input_logic()->get_game_cursor_position())) {
-						target = enemy;
-					}
-				}
 				if (myhero->count_enemies_in_range(e->range()) > 0) {
+					game_object_script target = entitylist->get_enemy_heroes()[0];
+					for (auto& enemy : entitylist->get_enemy_heroes()) {
+						if (!enemy->is_dead() && enemy->get_distance(hud->get_hud_input_logic()->get_game_cursor_position()) < target->get_distance(hud->get_hud_input_logic()->get_game_cursor_position())) {
+							target = enemy;
+						}
+					}
 					e->cast(target);
+				}
+				else {
+					auto target = entitylist->get_hovered_object();
+
+					if (target && !target->is_dead()) {
+						e->cast(target);
+					}
 				}
 			}
 			else {
