@@ -102,8 +102,6 @@ namespace god_nilah
 		}
 	}
 
-	bool in_chat = false;
-
 	void on_update()
 	{
 		if (myhero->has_buff(buff_hash("NilahR"))) {
@@ -134,7 +132,7 @@ namespace god_nilah
 				}
 			}
 			else {
-				if (!keyboard_state->is_pressed(keyboard_game::lctrl) && !in_chat) {
+				if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
 					q->cast(hud->get_hud_input_logic()->get_game_cursor_position());
 				}
 			}
