@@ -64,8 +64,8 @@ namespace god_draven
 
 		hunt::info = main_tab->add_separator(myhero->get_model() + ".info", "unbind e+r and use semi");
 		hunt::drawing = main_tab->add_checkbox(myhero->get_model() + ".drawing", "drawing", true, true);
-		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', true, true);
-		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'Rwv', true, true);
+		hunt::semi_e = main_tab->add_hotkey(myhero->get_model() + ".castE", "e key", TreeHotkeyMode::Hold, 'E', false, true);
+		hunt::semi_r = main_tab->add_hotkey(myhero->get_model() + ".castR", "r key", TreeHotkeyMode::Hold, 'Rwv', false, true);
 		hunt::tick = main_tab->add_slider(myhero->get_model() + ".tick", "axe catch speed", 6, 3, 12, true);
 		hunt::catch_mode = main_tab->add_combobox(myhero->get_model() + ".catchMode", "catch mode", { { "first" , nullptr }, {"latest", nullptr}, }, 0, true);
 
@@ -202,9 +202,18 @@ namespace god_draven
 
 		if (hunt::semi_r->get_bool() && r->is_ready())
 		{
-			if (!orbwalker->none_mode()) {
-				if (orbwalker->combo_mode()) {
-					auto target = orbwalker->get_target();
+			if (orbwalker->combo_mode()) {
+				auto target = orbwalker->get_target();
+
+				if (target && !target->is_invulnerable() && !target->is_dead()) {
+					auto pred = r->get_prediction(target);
+
+					if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
+						r->cast(target, hit_chance::very_high);
+					}
+				}
+				else {
+					auto target = target_selector->get_target(r->range(), damage_type::physical);
 
 					if (target && !target->is_invulnerable() && !target->is_dead()) {
 						auto pred = r->get_prediction(target);
@@ -213,22 +222,11 @@ namespace god_draven
 							r->cast(target, hit_chance::very_high);
 						}
 					}
-					else {
-						auto target = target_selector->get_target(r->range(), damage_type::physical);
-
-						if (target && !target->is_invulnerable() && !target->is_dead()) {
-							auto pred = r->get_prediction(target);
-
-							if (!myhero->is_winding_up() && pred.collision_objects.empty()) {
-								r->cast(target, hit_chance::very_high);
-							}
-						}
-					}
 				}
-				else {
-					if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
-						r->cast(hud->get_hud_input_logic()->get_game_cursor_position());
-					}
+			}
+			else {
+				if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
+					r->cast(hud->get_hud_input_logic()->get_game_cursor_position());
 				}
 			}
 		}
