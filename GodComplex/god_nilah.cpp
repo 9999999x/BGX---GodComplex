@@ -14,17 +14,15 @@ namespace god_nilah
 	script_spell* e = nullptr;
 	script_spell* r = nullptr;
 
-	script_spell* flash = nullptr;
-
 	TreeTab* main_tab = nullptr;
 
 	namespace hunt
 	{
 		TreeEntry* info = nullptr;
 		TreeEntry* drawing = nullptr;
+		TreeEntry* combo_q = nullptr;
 		TreeEntry* semi_q = nullptr;
 		TreeEntry* semi_e = nullptr;
-		TreeEntry* combo_q = nullptr;
 	}
 
 	void on_update();
@@ -37,7 +35,9 @@ namespace god_nilah
 	{
 		q = plugin_sdk->register_spell(spellslot::q, 600);
 		q->set_skillshot(0.25f, 75.0f, 99999.0f, {  }, skillshot_type::skillshot_line);
+		w = plugin_sdk->register_spell(spellslot::w, 0);
 		e = plugin_sdk->register_spell(spellslot::e, 550);
+		r = plugin_sdk->register_spell(spellslot::r, 0);
 
 		main_tab = menu->create_tab(myhero->get_model(), "god complex");
 		main_tab->set_assigned_texture(myhero->get_spell(spellslot::e)->get_icon_texture());
@@ -55,6 +55,13 @@ namespace god_nilah
 
 	void unload()
 	{
+		plugin_sdk->remove_spell(q);
+		plugin_sdk->remove_spell(w);
+		plugin_sdk->remove_spell(e);
+		plugin_sdk->remove_spell(r);
+
+		menu->delete_tab(myhero->get_model());
+
 		event_handler<events::on_update>::remove_handler(on_update);
 		event_handler<events::on_draw>::remove_handler(on_draw);
 		event_handler<events::on_after_attack_orbwalker>::remove_handler(on_after_attack_orbwalker);
