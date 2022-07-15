@@ -194,7 +194,9 @@ namespace god_draven
 				}
 			}
 			else {
-				e->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+				if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
+					e->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+				}
 			}
 		}
 
@@ -224,7 +226,9 @@ namespace god_draven
 					}
 				}
 				else {
-					r->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+					if (!keyboard_state->is_pressed(keyboard_game::lctrl)) {
+						r->cast(hud->get_hud_input_logic()->get_game_cursor_position());
+					}
 				}
 			}
 		}
