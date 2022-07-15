@@ -15,6 +15,9 @@
     <ClCompile Include="god_nilah.cpp">
       <Filter>champs\nilah</Filter>
     </ClCompile>
+    <ClCompile Include="god_kindred.cpp">
+      <Filter>champs\kindred</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\plugin_sdk\clipper.h" />
@@ -29,6 +32,9 @@
     <ClInclude Include="god_nilah.h">
       <Filter>champs\nilah</Filter>
     </ClInclude>
+    <ClInclude Include="god_kindred.h">
+      <Filter>champs\kindred</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="champs">
@@ -42,6 +48,9 @@
     </Filter>
     <Filter Include="champs\nilah">
       <UniqueIdentifier>{8692e9cb-d332-47f3-92e0-775b5f24a03d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="champs\kindred">
+      <UniqueIdentifier>{224585af-9d36-4055-9af4-ef9647312229}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -159,6 +159,7 @@
     <ClCompile Include="..\plugin_sdk\plugin_sdk.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="god_draven.cpp" />
+    <ClCompile Include="god_kindred.cpp" />
     <ClCompile Include="god_trist.cpp" />
     <ClCompile Include="god_nilah.cpp" />
   </ItemGroup>
@@ -167,6 +168,7 @@
     <ClInclude Include="..\plugin_sdk\cpplinq.h" />
     <ClInclude Include="..\plugin_sdk\plugin_sdk.hpp" />
     <ClInclude Include="god_draven.h" />
+    <ClInclude Include="god_kindred.h" />
     <ClInclude Include="god_trist.h" />
     <ClInclude Include="god_nilah.h" />
   </ItemGroup>
