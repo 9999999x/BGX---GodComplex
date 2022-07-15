@@ -18,6 +18,9 @@
     <ClCompile Include="god_kindred.cpp">
       <Filter>champs\kindred</Filter>
     </ClCompile>
+    <ClCompile Include="god_jax.cpp">
+      <Filter>champs\jax</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\plugin_sdk\clipper.h" />
@@ -35,6 +38,9 @@
     <ClInclude Include="god_kindred.h">
       <Filter>champs\kindred</Filter>
     </ClInclude>
+    <ClInclude Include="god_jax.h">
+      <Filter>champs\jax</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="champs">
@@ -51,6 +57,9 @@
     </Filter>
     <Filter Include="champs\kindred">
       <UniqueIdentifier>{224585af-9d36-4055-9af4-ef9647312229}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="champs\jax">
+      <UniqueIdentifier>{c48f198e-5e4a-4718-8054-a211064821eb}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
